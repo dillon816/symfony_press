@@ -29,7 +29,16 @@ class ArticleController extends AbstractController
         $path = $this->getUploadDir() . '/' . $filename;
 
         if (is_file($path)) {
-            @unlink($path);
+            $baseDir = $this->getParameter('kernel.project_dir') . '/public/uploads';
+
+            $name = basename($path);
+
+            $file = $baseDir . '/' . $name;
+
+            if (file_exists($file)) {
+                unlink($file);
+            }
+
         }
     }
 
