@@ -1,0 +1,23 @@
+diff --git a/src/Controller/Admin/ArticleController.php b/src/Controller/Admin/ArticleController.php
+index 1742556..c524509 100644
+--- a/src/Controller/Admin/ArticleController.php
++++ b/src/Controller/Admin/ArticleController.php
+@@ -29,7 +29,17 @@ class ArticleController extends AbstractController
+         $path = $this->getUploadDir() . '/' . $filename;
+ 
+         if (is_file($path)) {
+-            @unlink($path);
++            @
++$baseDir = $this->getParameter('kernel.project_dir') . '/public/uploads';
++
++$name = basename($path);
++
++$file = $baseDir . '/' . $name;
++
++if (file_exists($file)) {
++    unlink($file);
++}
++
+         }
+     }
+ 
